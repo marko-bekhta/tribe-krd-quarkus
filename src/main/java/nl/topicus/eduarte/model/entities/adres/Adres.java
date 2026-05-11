@@ -90,7 +90,8 @@ public class Adres extends LandelijkOfInstellingEntiteit
 	 * Optioneel veld, alleen gevuld voor personen die bij een deelnemer horen. Wordt
 	 * gebruikt om wijzigingen in personalia terug te kunnen voeren op de deelnemer voor
 	 */
-	@OneToMany(mappedBy = "adres", fetch = FetchType.LAZY, targetEntity = AdresEntiteit.class)
+//    @OneToMany(mappedBy = "adres", fetch = FetchType.LAZY, targetEntity = AdresEntiteit.class)
+    @OneToMany(mappedBy = "adres", fetch = FetchType.LAZY)
 	private List<PersoonAdres> persoonAdressen = new ArrayList<>();
 
 	/**

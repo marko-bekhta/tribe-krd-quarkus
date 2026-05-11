@@ -35,17 +35,17 @@ import nl.topicus.eduarte.model.entities.organisatie.InstellingEntiteit;
 @Entity(name = "trajTemplAutoKopp")
 @Cache(usage = CacheConcurrencyStrategy.READ_WRITE, region = "Instelling")
 public class TrajectTemplateAutomatischeKoppeling extends InstellingEntiteit {
-	@OneToMany(fetch = FetchType.LAZY, mappedBy = "trajectTemplateAutomatischeKoppeling", targetEntity = TrajectTemplateKoppeling.class)
+	@OneToMany(fetch = FetchType.LAZY, mappedBy = "trajectTemplateAutomatischeKoppeling")
 	@Cache(usage = CacheConcurrencyStrategy.READ_WRITE, region = "Instelling")
 	@SQLRestriction( "DTYPE='TTKoppelingOpleiding'")
 	private List<TrajectTemplateKoppelingOpleiding> opleidingKoppelingen = new ArrayList<>();
 
-	@OneToMany(fetch = FetchType.LAZY, mappedBy = "trajectTemplateAutomatischeKoppeling", targetEntity = TrajectTemplateKoppeling.class)
+	@OneToMany(fetch = FetchType.LAZY, mappedBy = "trajectTemplateAutomatischeKoppeling")
 	@Cache(usage = CacheConcurrencyStrategy.READ_WRITE, region = "Instelling")
 	@SQLRestriction("DTYPE='TTKoppelingOrganisatie'")
 	private List<TrajectTemplateKoppelingOrganisatie> organisatieKoppelingen = new ArrayList<>();
 
-	@OneToMany(fetch = FetchType.LAZY, mappedBy = "trajectTemplateAutomatischeKoppeling", targetEntity = TrajectTemplateKoppeling.class)
+	@OneToMany(fetch = FetchType.LAZY, mappedBy = "trajectTemplateAutomatischeKoppeling")
 	@Cache(usage = CacheConcurrencyStrategy.READ_WRITE, region = "Instelling")
 	@SQLRestriction("DTYPE='TTKoppelingKenmerk'")
 	private List<TrajectTemplateKoppelingKenmerk> kenmerkKoppelingen = new ArrayList<>();

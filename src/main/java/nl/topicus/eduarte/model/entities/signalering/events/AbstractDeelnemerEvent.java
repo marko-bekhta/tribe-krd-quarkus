@@ -23,13 +23,23 @@ import nl.topicus.eduarte.model.entities.personen.Deelnemer;
 import nl.topicus.eduarte.model.entities.signalering.Event;
 
 @Entity()
-public abstract class AbstractDeelnemerEvent extends Event {
+public class AbstractDeelnemerEvent extends Event {
 	@JoinColumn(name = "deelnemerId", nullable = true)
 	@ManyToOne(optional = false, fetch = FetchType.LAZY, targetEntity = Deelnemer.class)
 	private Deelnemer deelnemer;
 
 	public AbstractDeelnemerEvent() {
 	}
+
+    @Override
+    public boolean discardWhenNoReceivers() {
+        return false;
+    }
+
+    @Override
+    public String berekenHash() {
+        return "";
+    }
 
 	@Override
 	public Deelnemer getDeelnemer() {

@@ -15,17 +15,39 @@
  */
 package org.acme;
 
+import jakarta.inject.Inject;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
+import nl.topicus.eduarte.model.entities.contract.Contract;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+
+import java.util.List;
 
 @Path("/hello")
 public class GreetingResource {
 
-	@GET
-	@Produces(MediaType.TEXT_PLAIN)
-	public String hello() {
-		return "Hello Tribe KRD!";
-	}
+    SessionFactory sf;
+
+    public GreetingResource( SessionFactory sf) {
+        this.sf = sf;
+        this.sf.inTransaction(s -> {
+            Contract contract = new Contract();
+            contract.setCode("a");
+            contract.setAanwezigBij("a");
+            s.persist(contract);
+        });
+    }
+
+    @GET
+    @Produces(MediaType.TEXT_PLAIN)
+    public String hello() {
+        var size = sf.fromTransaction(s -> {
+            List<Contract> contracts = s.createQuery("select e from Contract e", Contract.class).getResultList();
+            return contracts.size();
+        });
+        return "Hello Tribe KRD!" + size;
+    }
 }
